@@ -9,7 +9,7 @@
 - 使用 `BroadcastChannel` 在同一浏览器的多个标签页之间实时同步
 - 昵称、头像颜色、表情和深浅色主题
 - 桌面端与移动端响应式布局
-- GitHub Pages 自动部署
+- GitHub Pages 分支部署
 
 ## 本地运行
 
@@ -23,6 +23,6 @@ python -m http.server 8000
 
 ## 部署
 
-推送到 GitHub 后，在仓库的 **Settings → Pages → Build and deployment** 中将 Source 设为 **GitHub Actions**。工作流会自动发布网站。
+网站通过 GitHub Pages 直接从 `main` 分支根目录发布。每次推送到 `main` 后，GitHub Pages 会自动更新网站。
 
 > 这是无需后端的前端演示版，跨标签页同步只发生在同一浏览器中。若需要不同设备、不同用户之间真正实时聊天，需要接入 Supabase、Firebase 或自建 WebSocket 服务。
