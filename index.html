@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f5">
+  <meta name="description" content="邻语 - 一个轻量、温暖的文字聊天室">
+  <title>邻语 · 文字聊天室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="聊天室侧栏">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M7.8 17.8 4 20l1.1-4.5A7.5 7.5 0 0 1 3 10.3C3 6.3 7 3 12 3s9 3.3 9 7.3-4 7.3-9 7.3c-1.5 0-2.9-.3-4.2-.8Z"/>
+            <circle cx="8.5" cy="10.3" r="1"/>
+            <circle cx="12" cy="10.3" r="1"/>
+            <circle cx="15.5" cy="10.3" r="1"/>
+          </svg>
+        </div>
+        <div>
+          <h1>邻语</h1>
+          <p>Linly Chat</p>
+        </div>
+        <button class="icon-button sidebar-close" id="sidebarClose" aria-label="关闭侧栏">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <section class="room-section">
+        <div class="section-label">
+          <span>聊天室</span>
+          <button class="tiny-button" aria-label="添加聊天室" title="演示版仅开放一个房间">+</button>
+        </div>
+        <button class="room-card active">
+          <span class="room-icon">#</span>
+          <span class="room-copy">
+            <strong>闲聊大厅</strong>
+            <small>随便聊聊，认识新朋友</small>
+          </span>
+          <span class="room-dot" aria-label="有新消息"></span>
+        </button>
+      </section>
+
+      <section class="members-section">
+        <div class="section-label">
+          <span>在线成员</span>
+          <span class="online-count" id="onlineCount">1</span>
+        </div>
+        <div class="member-list" id="memberList"></div>
+      </section>
+
+      <div class="sidebar-footer">
+        <button class="user-card" id="profileButton" aria-label="修改个人资料">
+          <span class="avatar avatar-current" id="profileAvatar">你</span>
+          <span class="user-copy">
+            <strong id="profileName">旅行者</strong>
+            <small><i></i> 在线</small>
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="chat-header">
+        <div class="header-left">
+          <button class="icon-button menu-button" id="menuButton" aria-label="打开侧栏">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div>
+            <div class="room-title">
+              <h2>闲聊大厅</h2>
+              <span class="live-pill"><i></i> LIVE</span>
+            </div>
+            <p><span id="headerOnlineCount">1</span> 人在线 · 保持友善，自在表达</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="themeToggle" aria-label="切换深浅色主题" title="切换主题">
+            <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+          </button>
+          <button class="icon-button" id="clearButton" aria-label="清空消息" title="清空消息">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M9 3h6l1 4H8l1-4ZM7 7l1 14h8l1-14M10 11v6M14 11v6"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-label="聊天消息">
+        <div class="date-divider"><span>今天</span></div>
+      </div>
+
+      <div class="typing-row" id="typingRow" aria-live="polite"></div>
+
+      <footer class="composer-wrap">
+        <form class="composer" id="messageForm">
+          <div class="composer-main">
+            <textarea id="messageInput" rows="1" maxlength="500" placeholder="输入消息，按 Enter 发送…" aria-label="输入消息"></textarea>
+            <div class="composer-tools">
+              <button class="tool-button" type="button" id="emojiButton" aria-label="选择表情" title="表情">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+              </button>
+              <span class="char-count" id="charCount">0 / 500</span>
+            </div>
+          </div>
+          <button class="send-button" id="sendButton" type="submit" aria-label="发送消息" disabled>
+            <span>发送</span>
+            <svg viewBox="0 0 24 24"><path d="m4 12 16-8-5.5 16-3-6.5L4 12Z"/><path d="m11.5 13.5 4-4"/></svg>
+          </button>
+        </form>
+        <div class="emoji-picker" id="emojiPicker" aria-label="表情列表"></div>
+        <p class="composer-hint"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd> + <kbd>Enter</kbd> 换行</p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <dialog class="profile-dialog" id="profileDialog">
+    <form method="dialog" id="profileForm">
+      <button class="dialog-close" value="cancel" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <span class="dialog-kicker">个人资料</span>
+      <h3>换个称呼吧</h3>
+      <p>这个昵称只保存在你的浏览器中。</p>
+      <label for="nameInput">你的昵称</label>
+      <input id="nameInput" name="name" maxlength="16" autocomplete="off" required>
+      <div class="color-label">头像颜色</div>
+      <div class="color-options" id="colorOptions"></div>
+      <button class="primary-button" id="saveProfileButton" value="default">保存资料</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
